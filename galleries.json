@@ -1,7 +1,12 @@
 {
   "socal": {
-    "title": "Western USA",
+    "title": "West Coast USA",
     "caption": "Taken across areas in Southern California",
     "cover": "3.jpg"
+  },
+  "euro": {
+    "title": "Europe",
+    "caption": "Travels through Europe",
+    "cover": "img_5348.jpg"
   }
 }

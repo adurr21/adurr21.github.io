@@ -57,6 +57,7 @@ a { color: inherit; }
 .lb-prev { left: .5rem; }
 .lb-next { right: .5rem; }
 .footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .9rem; }
+.copyright { margin-top: .35rem; font-size: .8rem; opacity: .85; }
 
 /* Spinning globe behind the home page */
 #globe { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.45; }

@@ -17,7 +17,7 @@ export default function Home() {
           and capturing it through photography
         </p>
         <p className="lede">Feel free to explore a curated gallery of my travels</p>
-        <Link className="btn" href="/galleries/">See the galleries</Link>
+        <Link className="btn" href="/gallery/">See the gallery</Link>
       </section>
 
       <section className="section">
