@@ -1,0 +1,69 @@
+:root {
+  --accent: #4a6f8a;        /* muted steel blue */
+  --accent-hover: #3b5a71;
+  --on-accent: #ffffff;
+  --bg: #e9ecef;            /* cloud grey */
+  --surface: #f6f7f8;
+  --text: #2b2f33;
+  --muted: #5f6870;
+  --card: #dde1e5;
+  --shadow: 0 8px 24px rgba(43, 47, 51, 0.12);
+  --width: 1100px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #8fb3cc; --accent-hover: #a9c5d9; --on-accent: #1c2226; --bg: #24282c; --surface: #2d3236; --text: #e8eaec; --muted: #a3abb2; --card: #33393e; --shadow: 0 4px 16px rgba(0,0,0,0.4); }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+main { flex: 1; }
+a { color: inherit; }
+.nav { display: flex; gap: 1.5rem; align-items: center; max-width: var(--width); margin: 0 auto; width: 100%; padding: 1.25rem 1.5rem; }
+.nav a { text-decoration: none; font-weight: 600; }
+.nav-home { margin-right: auto; font-size: 1.25rem; }
+.nav a:hover { color: var(--accent); }
+.nav { border-bottom: 1px solid var(--card); }
+.hero { text-align: center; max-width: 640px; margin: 3rem auto 4rem; padding: 0 1.5rem; }
+.portrait { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 4px solid var(--accent); box-shadow: var(--shadow); }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 1.5rem 0 0.75rem; line-height: 1.2; }
+.lede { font-size: 1.15rem; color: var(--muted); margin-bottom: 2rem; }
+.btn { display: inline-block; background: var(--accent); color: var(--on-accent); padding: 0.75rem 1.75rem; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); background: var(--accent-hover); }
+.section { max-width: var(--width); margin: 0 auto 3rem; padding: 0 1.5rem; }
+.section h1, .section h2 { margin-bottom: 0.5rem; }
+.muted { color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
+.card { position: relative; display: block; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); text-decoration: none; aspect-ratio: 4 / 3; background: var(--card); }
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.card:hover img { transform: scale(1.04); }
+.card-title, .card-count { position: absolute; left: 1rem; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+.card-title { bottom: 2rem; font-weight: 700; font-size: 1.2rem; }
+.card-count { bottom: 0.75rem; font-size: .85rem; opacity: .9; }
+.gallery { scroll-margin-top: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; margin-top: 1rem; }
+.photo { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: var(--card); }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.photo:hover img { transform: scale(1.05); }
+.lightbox { border: none; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; padding: 0; }
+.lightbox::backdrop { background: rgba(0,0,0,.92); }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox img { max-width: 90vw; max-height: 88vh; object-fit: contain; border-radius: 6px; }
+.lightbox button { position: absolute; background: none; border: none; color: #fff; font-size: 3rem; cursor: pointer; padding: 1rem; line-height: 1; }
+.lb-close { top: .5rem; right: 1rem; }
+.lb-prev { left: .5rem; }
+.lb-next { right: .5rem; }
+.footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .9rem; }
+
+/* Spinning globe behind the home page */
+#globe { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0.45; }
+@media (prefers-color-scheme: dark) { #globe { opacity: 0.4; } }
+main > .section:first-child { margin-top: 2rem; }
+
+/* Galleries header with the little 3D camera */
+.galleries-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.camera-model { width: 280px; height: 200px; flex-shrink: 0; }
+@media (max-width: 560px) { .camera-model { width: 150px; height: 115px; } }
