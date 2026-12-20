@@ -26,6 +26,7 @@ function titleFromSlug(slug: string) {
 export function getGalleries(): Gallery[] {
   if (!fs.existsSync(ROOT)) return [];
   const info = meta as Meta;
+  const order = Object.keys(info);
   return fs
     .readdirSync(ROOT, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -43,5 +44,11 @@ export function getGalleries(): Gallery[] {
       };
     })
     .filter((g) => g.photos.length > 0)
-    .sort((a, b) => b.slug.localeCompare(a.slug)); // a date prefix like 2026-12-... sorts newest first
+    .sort((a, b) => {
+      // Galleries listed in galleries.json come first, in the order they appear there.
+      // Any other folders follow, sorted by name (newest first if names start with a date).
+      const ia = order.indexOf(a.slug), ib = order.indexOf(b.slug);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? Infinity : ia) - (ib === -1 ? Infinity : ib);
+      return b.slug.localeCompare(a.slug);
+    });
 }
