@@ -1,0 +1,17 @@
+{
+  "africa": {
+    "title": "Africa",
+    "caption": "Travels through Africa",
+    "cover": "img_9389.jpg"
+  },
+    "euro": {
+    "title": "Europe",
+    "caption": "Travels through Europe",
+    "cover": "img_5348.jpg"
+  },
+  "socal": {
+    "title": "West Coast USA",
+    "caption": "Taken across areas in Southern California",
+    "cover": "3.jpg"
+  }
+}
